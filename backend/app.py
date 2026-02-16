@@ -159,6 +159,8 @@ def get_nanoparticle_recommendations(disease_name):
 
 def mock_prediction(image):
     import random
+import utils.transport
+import utils.session
     class_idx = random.randint(0, 3)
     confidence = random.uniform(0.75, 0.98)
     return np.array([[confidence if i == class_idx else random.uniform(0.01, 0.2) for i in range(4)]])
